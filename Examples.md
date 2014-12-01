@@ -8,7 +8,7 @@
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('login');
-$client->setPasswordHash( 'haslo w md5' );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsapi = new \SMSApi\Api\SmsFactory();
 $smsapi->setClient($client);
@@ -38,7 +38,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsapi = new \SMSApi\Api\MmsFactory();
 $smsapi->setClient($client);
@@ -50,7 +50,7 @@ try {
 	$smil= '<smil><head><layout><root-layout height="600" width="425"/> <region
 		id="Image" top="0" left="0" height="100%" width="100%"
 		fit="meet"/></layout></head><body><par dur="5000ms"><img
-		src="http://www.smsapi.pl/media/mms.jpg" region="Image"></img></par></body></smil>';
+		src="http://www.smsapi.pl/assets/img/mms.jpg" region="Image"></img></par></body></smil>';
 
 
     $actionSend->setTo('Numer odbiorcy'); // numer odbiorczy w postaci 48xxxxxxxxx lub xxxxxxxxx
@@ -73,7 +73,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsapi = new \SMSApi\Api\VmsFactory();
 $smsapi->setClient($client);
@@ -109,7 +109,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsApi = new \SMSApi\Api\SenderFactory();
 $smsApi->setClient($client);
@@ -136,7 +136,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsApi = new \SMSApi\Api\PhonebookFactory();
 $smsApi->setClient($client);
@@ -164,7 +164,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsApi = new \SMSApi\Api\PhonebookFactory();
 $smsApi->setClient($client);
@@ -189,7 +189,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsApi = new \SMSApi\Api\PhonebookFactory();
 $smsApi->setClient($client);
@@ -212,7 +212,7 @@ try {
 require_once 'smsapi/Autoload.php';
 
 $client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( md5('Haslo_API') );
+$client->setPasswordHash( ('Haslo_API_w_md5') );
 
 $smsApi = new \SMSApi\Api\PhonebookFactory();
 $smsApi->setClient($client);
