@@ -228,3 +228,129 @@ try {
     echo 'ERROR: ' . $e->getMessage();
 }
 ```
+
+## Contacts
+
+
+### Create a new contact by email
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionAdd = $smsApi->actionContactAddFromEmail('Adres E-mail')
+        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setDescription('Opis')
+        ->setFirstName('Imię')
+        ->setLastName('Nazwisko')
+        ->setPhoneNumber('Numer telefonu')
+        ->setCity('Miasto')
+        ->setSource('Źródło kontaktu')
+        ->setGenderAsMale();
+
+    $response = $actionAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Create a new contact by phone number
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionAdd = $smsApi->actionContactAddFromPhoneNumber('Numer telefonu')
+        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setDescription('Opis')
+        ->setFirstName('Imię')
+        ->setLastName('Nazwisko')
+        ->setEmail('Adres E-mail')
+        ->setCity('Miasto')
+        ->setSource('Źródło kontaktu')
+        ->setGenderAsMale();
+
+    $response = $actionAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Create a new group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupAdd = $smsApi->actionGroupAdd('Nazwa grupy');
+    $response = $actionGroupAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Edit existing group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupEdit = $smsApi->actionGroupEdit('Nazwa grupy');
+        ->setName('Nazwa grupy')
+        ->setDescription('Opis')
+        ->setIdx('Numer porządkowy');
+
+    $response = $actionGroupEdit->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Get group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupGet = $smsApi->actionGroupGet('Nazwa grupy');
+    $response = $actionGroupGet->execute();
+
+    echo $response->getId().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
