@@ -249,7 +249,7 @@ try {
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setPhoneNumber('Numer telefonu')
+        ->setPhoneNumber('Numer telefonu') //opcjonalne, jeśli podano email
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
@@ -278,12 +278,114 @@ try {
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setEmail('Adres E-mail')
+        ->setEmail('Adres E-mail') //opcjonalne, jeśli podano numer telefonu
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
 
     $response = $actionAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Get contact by id
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactGet = $smsApi->actionContactGet('Numer id kontaktu');
+    $response = $actionContactGet->execute();
+
+    echo $response->getFirstName().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find contact by email
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setEmail('Adres E-mail');
+    $response = $actionContactList->execute();
+
+    if ( $response->getSize > 0 ) {
+        $collection = $response->getCollection();
+        echo $collection[0]->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find contact by phone number
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setPhoneNumber('Numer telefonu');
+    $response = $actionContactList->execute();
+    $collection = $response->getCollection();
+
+    echo $collection[0]->getId().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Edit contact
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactEdit = $smsApi->actionContactEdit('Numer id kontaktu')
+        ->setPhoneNumber('Numer telefonu')
+        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setDescription('Opis')
+        ->setFirstName('Imię')
+        ->setLastName('Nazwisko')
+        ->setEmail('Adres E-mail')
+        ->setCity('Miasto')
+        ->setSource('Źródło kontaktu')
+        ->setGenderAsMale();
+
+    $response = $actionContactEdit->execute();
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
@@ -322,10 +424,10 @@ $smsApi = new \SMSApi\Api\ContactsFactory();
 $smsApi->setClient($client);
 
 try {
-    $actionGroupEdit = $smsApi->actionGroupEdit('Nazwa grupy');
+    $actionGroupEdit = $smsApi->actionGroupEdit('Numer id grupy');
         ->setName('Nazwa grupy')
         ->setDescription('Opis')
-        ->setIdx('Numer porządkowy');
+        ->setIdx('Nowy numer id');
 
     $response = $actionGroupEdit->execute();
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
@@ -346,10 +448,30 @@ $smsApi = new \SMSApi\Api\ContactsFactory();
 $smsApi->setClient($client);
 
 try {
-    $actionGroupGet = $smsApi->actionGroupGet('Nazwa grupy');
+    $actionGroupGet = $smsApi->actionGroupGet('Numer id grupy');
     $response = $actionGroupGet->execute();
 
-    echo $response->getId().'<br>';
+    echo $response->getName().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Add contact to group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactGroupAdd = $smsApi->actionContactGroupAdd('Numer id kontaktu', 'Numer id grupy');
+    $response = $actionContactGroupAdd->execute();
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
