@@ -484,13 +484,57 @@ $smsApi->setClient($client);
 
 try {
     $actionContactList = $smsApi->actionContactList()
-        ->setIds(array('Numer id #1', 'Numer id #2'));
+        ->setIds(array('Numer id #1', 'Numer id #2', 'Numer id #N'));
     $response = $actionContactList->execute();
     $contacts = $response->getCollection();
 
     foreach ( $contacts as $contact ) {
         echo $contact->getId().'<br>';
     }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Count all contacts
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactCount = $smsApi->actionContactCount();
+    $response = $actionContactCount->execute();
+
+    echo $response->getSize.'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+### Count contacts by ids
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactCount = $smsApi->actionContactCount()
+        ->setIds(array('Numer id #1', 'Numer id #2', 'Numer id #N'));
+    $response = $actionContactCount->execute();
+
+    echo $response->getSize.'<br>';
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
