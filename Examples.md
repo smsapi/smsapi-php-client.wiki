@@ -312,7 +312,7 @@ try {
 ```
 
 
-### Find contact by email
+### Find contacts by email
 
 ```php
 require_once 'smsapi/Autoload.php';
@@ -327,10 +327,10 @@ try {
     $actionContactList = $smsApi->actionContactList()
         ->setEmail('Adres E-mail');
     $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
 
-    if ( $response->getSize > 0 ) {
-        $collection = $response->getCollection();
-        echo $collection[0]->getId().'<br>';
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
     }
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
@@ -338,7 +338,7 @@ try {
 ```
 
 
-### Find contact by phone number
+### Find contacts by phone number
 
 ```php
 require_once 'smsapi/Autoload.php';
@@ -353,9 +353,38 @@ try {
     $actionContactList = $smsApi->actionContactList()
         ->setPhoneNumber('Numer telefonu');
     $response = $actionContactList->execute();
-    $collection = $response->getCollection();
+    $contacts = $response->getCollection();
 
-    echo $collection[0]->getId().'<br>';
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find unique contact by email and phone number
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setEmail('Adres E-mail')
+        ->setPhoneNumber('Numer telefonu');
+    $response = $actionContactList->execute();
+
+    if ( $response->getSize() === 1 ) {
+        $contact = $response->getCollection()[0];
+        echo $contact->getId().'<br>';
+    }
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
