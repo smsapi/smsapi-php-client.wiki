@@ -393,6 +393,110 @@ try {
 ```
 
 
+### Find contacts by birthday date
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setBirthDayDate('Data urodzin DD-MM-RRR');
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find contacts by first name
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setFirstName('Imię');
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find contacts by last name
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setLastName('Nazwisko');
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Find contacts by ids
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setIds(array('Numer id #1', 'Numer id #2'));
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
 ### Edit contact
 
 ```php
