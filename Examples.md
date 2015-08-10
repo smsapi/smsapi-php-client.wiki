@@ -245,11 +245,12 @@ $smsApi->setClient($client);
 
 try {
     $actionAdd = $smsApi->actionContactAddFromEmail('Adres E-mail')
+        // opcjonalne:
         ->setBirthdayDate('Data urodzin DD-MM-RRR')
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setPhoneNumber('Numer telefonu') //opcjonalne, jeśli podano email
+        ->setPhoneNumber('Numer telefonu')
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
@@ -274,11 +275,12 @@ $smsApi->setClient($client);
 
 try {
     $actionAdd = $smsApi->actionContactAddFromPhoneNumber('Numer telefonu')
+         // opcjonalne:
         ->setBirthdayDate('Data urodzin DD-MM-RRR')
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setEmail('Adres E-mail') //opcjonalne, jeśli podano numer telefonu
+        ->setEmail('Adres E-mail')
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
