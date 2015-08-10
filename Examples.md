@@ -713,3 +713,73 @@ try {
     echo 'ERROR: ' . $e->getMessage();
 }
 ```
+
+
+### Add subuser permissions to contact group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupPermissionAdd = $smsApi->actionGroupPermissionAdd('Numer id grupy', 'Nazwa podużytkownika')
+        ->enableRead()
+        ->enableSend()
+        ->enableWrite();
+    $response = $actionGroupPermissionAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Edit subuser permissions in contact group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupPermissionEdit = $smsApi->actionGroupPermissionEdit('Numer id grupy', 'Nazwa podużytkownika')
+        ->disableRead()
+        ->disableSend()
+        ->disableWrite();
+    $response = $actionGroupPermissionEdit->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+### List subusers permissions in contact group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupPermissionList = $smsApi->actionGroupPermissionList('Numer id grupy');
+    $response = $actionGroupPermissionEdit->execute();
+
+    $subusers = $response->getCollection();
+    foreach ( $subusers as $s ) {
+        echo $s->getUsername().': '.s->getRead().' '.s->getSend().' '.s->getWrite().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
