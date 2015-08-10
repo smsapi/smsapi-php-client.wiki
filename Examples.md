@@ -234,6 +234,8 @@ try {
 
 ### Create a new contact by email
 
+Tworząc nowy kontakt jego adres e-mail musi być unikalny tj. nie może być używany przez inny kontakt występujący już w bazie kontaktów. Analogicznie musisz zadbać o unikalność numeru telefonu.
+
 ```php
 require_once 'smsapi/Autoload.php';
 
@@ -244,13 +246,13 @@ $smsApi = new \SMSApi\Api\ContactsFactory();
 $smsApi->setClient($client);
 
 try {
-    $actionAdd = $smsApi->actionContactAddFromEmail('Adres E-mail')
+    $actionAdd = $smsApi->actionContactAddFromEmail('Adres E-mail') // musi być unikalny
         // opcjonalne:
         ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'))
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setPhoneNumber('Numer telefonu')
+        ->setPhoneNumber('Numer telefonu') // musi być unikalny
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
@@ -264,6 +266,8 @@ try {
 
 ### Create a new contact by phone number
 
+Tworząc nowy kontakt jego numer telefonu musi być unikalny tj. nie może być używany przez inny kontakt występujący już w bazie kontaktów. Analogicznie musisz zadbać o unikalność adresu e-mail.
+
 ```php
 require_once 'smsapi/Autoload.php';
 
@@ -274,13 +278,13 @@ $smsApi = new \SMSApi\Api\ContactsFactory();
 $smsApi->setClient($client);
 
 try {
-    $actionAdd = $smsApi->actionContactAddFromPhoneNumber('Numer telefonu')
+    $actionAdd = $smsApi->actionContactAddFromPhoneNumber('Numer telefonu') // musi być unikalny
          // opcjonalne:
         ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'))
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
-        ->setEmail('Adres E-mail')
+        ->setEmail('Adres E-mail') // musi być unikalny
         ->setCity('Miasto')
         ->setSource('Źródło kontaktu')
         ->setGenderAsMale();
@@ -314,7 +318,9 @@ try {
 ```
 
 
-### Find contacts by email
+### Find contact by email
+
+Warto pamiętać, że w bazie kontaktów może być co najwyżej jeden kontakt z danym adresem e-mail.
 
 ```php
 require_once 'smsapi/Autoload.php';
@@ -329,9 +335,9 @@ try {
     $actionContactList = $smsApi->actionContactList()
         ->setEmail('Adres E-mail');
     $response = $actionContactList->execute();
-    $contacts = $response->getCollection();
 
-    foreach ( $contacts as $contact ) {
+    if ( $response->getSize === 1 ) {
+        $contact = $response->getCollection()[0];
         echo $contact->getId().'<br>';
     }
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
@@ -340,7 +346,9 @@ try {
 ```
 
 
-### Find contacts by phone number
+### Find contact by phone number
+
+Warto pamiętać, że w bazie kontaktów może być co najwyżej jeden kontakt z danym numerem telefonu.
 
 ```php
 require_once 'smsapi/Autoload.php';
@@ -355,35 +363,8 @@ try {
     $actionContactList = $smsApi->actionContactList()
         ->setPhoneNumber('Numer telefonu');
     $response = $actionContactList->execute();
-    $contacts = $response->getCollection();
 
-    foreach ( $contacts as $contact ) {
-        echo $contact->getId().'<br>';
-    }
-} catch ( \SMSApi\Exception\SmsapiException $e ) {
-    echo 'ERROR: ' . $e->getMessage();
-}
-```
-
-
-### Find unique contact by email and phone number
-
-```php
-require_once 'smsapi/Autoload.php';
-
-$client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( ('Haslo_API_w_md5') );
-
-$smsApi = new \SMSApi\Api\ContactsFactory();
-$smsApi->setClient($client);
-
-try {
-    $actionContactList = $smsApi->actionContactList()
-        ->setEmail('Adres E-mail')
-        ->setPhoneNumber('Numer telefonu');
-    $response = $actionContactList->execute();
-
-    if ( $response->getSize() === 1 ) {
+    if ( $response->getSize === 1 ) {
         $contact = $response->getCollection()[0];
         echo $contact->getId().'<br>';
     }
