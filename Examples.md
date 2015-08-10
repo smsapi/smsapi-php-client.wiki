@@ -246,7 +246,7 @@ $smsApi->setClient($client);
 try {
     $actionAdd = $smsApi->actionContactAddFromEmail('Adres E-mail')
         // opcjonalne:
-        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'))
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
@@ -276,7 +276,7 @@ $smsApi->setClient($client);
 try {
     $actionAdd = $smsApi->actionContactAddFromPhoneNumber('Numer telefonu')
          // opcjonalne:
-        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'))
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
@@ -406,7 +406,7 @@ $smsApi->setClient($client);
 
 try {
     $actionContactList = $smsApi->actionContactList()
-        ->setBirthDayDate('Data urodzin DD-MM-RRR');
+        ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'));
     $response = $actionContactList->execute();
     $contacts = $response->getCollection();
 
@@ -555,7 +555,7 @@ $smsApi->setClient($client);
 try {
     $actionContactEdit = $smsApi->actionContactEdit('Numer id kontaktu')
         ->setPhoneNumber('Numer telefonu')
-        ->setBirthdayDate('Data urodzin DD-MM-RRR')
+        ->setBirthdayDate(new DateTime('Data urodzin RRRR-MM-DD'))
         ->setDescription('Opis')
         ->setFirstName('Imię')
         ->setLastName('Nazwisko')
@@ -573,6 +573,8 @@ try {
 
 ### Create a new group
 
+Tworząc grupę można podać opcjonalny parametr 'idx' (extra numer id). Extra numeru id nie należy mylić z numerem id grupy - jest on na potrzeby użytkownika np. do optymalizacji wyszukiwań.
+
 ```php
 require_once 'smsapi/Autoload.php';
 
@@ -583,7 +585,10 @@ $smsApi = new \SMSApi\Api\ContactsFactory();
 $smsApi->setClient($client);
 
 try {
-    $actionGroupAdd = $smsApi->actionGroupAdd('Nazwa grupy');
+    $actionGroupAdd = $smsApi->actionGroupAdd('Nazwa grupy')
+        // opcjonalne:
+        ->setDescription('Opis')
+        ->setIdx('Extra numer id'); // Nie mylić z numerem id
     $response = $actionGroupAdd->execute();
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
@@ -606,7 +611,7 @@ try {
     $actionGroupEdit = $smsApi->actionGroupEdit('Numer id grupy');
         ->setName('Nazwa grupy')
         ->setDescription('Opis')
-        ->setIdx('Nowy numer id');
+        ->setIdx('Nowy extra numer id');
 
     $response = $actionGroupEdit->execute();
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
@@ -651,6 +656,78 @@ $smsApi->setClient($client);
 try {
     $actionContactGroupAdd = $smsApi->actionContactGroupAdd('Numer id kontaktu', 'Numer id grupy');
     $response = $actionContactGroupAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Get contact group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactGroupGet = $smsApi->actionContactGroupGet('Numer id kontaktu', 'Numer id grupy');
+    $response = $actionContactGroupGet->execute();
+
+    echo $response->getDescription().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+### Find contacts by group id
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setGroupId('Numer id');
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+### Find contacts by group ids
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionContactList = $smsApi->actionContactList()
+        ->setGroupIds(array('Numer id #1', 'Numer id #2', 'Numer id #N'));
+    $response = $actionContactList->execute();
+    $contacts = $response->getCollection();
+
+    foreach ( $contacts as $contact ) {
+        echo $contact->getId().'<br>';
+    }
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
