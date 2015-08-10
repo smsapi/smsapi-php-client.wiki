@@ -783,3 +783,48 @@ try {
     echo 'ERROR: ' . $e->getMessage();
 }
 ```
+
+
+### Add field in contacts
+
+Tworząc nowe pole możliwe jest ustawienie następujących typów: tekst (setTypeAsText), data (setTypeAsDate), e-mail (setTypeAsEmail), liczba (setTypeAsNumber), numer telefonu (setTypeAsPhoneNumber).
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionFieldAdd = $smsApi->actionFieldAdd('Nazwa pola')
+        ->setTypeAsDate();
+    $response = $actionFieldAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Edit field in contacts
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionFieldEdit = $smsApi->actionFieldEdit('Nazwa pola')
+        ->setName('Nowa nazwa pola')
+        ->setTypeAsEmail();
+    $response = $actionFieldAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
