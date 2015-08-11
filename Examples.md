@@ -642,8 +642,25 @@ try {
 }
 ```
 
+```php
+require_once 'smsapi/Autoload.php';
 
-### Get contact group
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupMemberAdd = $smsApi->actionGroupMemberAdd('Numer id grupy', 'Numer id kontaktu');
+    $response = $actionGroupMemberAdd->execute();
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### Get group from contact
 
 ```php
 require_once 'smsapi/Autoload.php';
@@ -663,6 +680,29 @@ try {
     echo 'ERROR: ' . $e->getMessage();
 }
 ```
+
+
+### Get contact from group
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupMemberGet = $smsApi->actionGroupMemberGet('Numer id kontaktu', 'Numer id grupy');
+    $response = $actionGroupMemberGet->execute();
+
+    echo $response->getFirstName().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
 
 ### Find contacts by group id
 
