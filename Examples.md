@@ -127,107 +127,6 @@ try {
 
 ```
 
-## Phone book
-
-
-### Create a new contact to phone book
-
-```php
-require_once 'smsapi/Autoload.php';
-
-$client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( ('Haslo_API_w_md5') );
-
-$smsApi = new \SMSApi\Api\PhonebookFactory();
-$smsApi->setClient($client);
-
-try {
-    $actionAdd = $smsApi->actionContactAdd();
-    $actionAdd->setFirstName('Imię');
-    $actionAdd->setLastName('Nazwisko');
-    $actionAdd->setInfo('Informacja');
-    $actionAdd->setEmail('Adres E-mail');
-    $actionAdd->setBirthday('Data urodzin DD-MM-RRR');
-    $actionAdd->setCity('Miasto');
-    $actionAdd->setGroup('Grupa');
-    $actionAdd->setNumber('Numer telefonu');
-
-    $response = $actionAdd->execute();
-} catch ( \SMSApi\Exception\SmsapiException $e ) {
-    echo 'ERROR: ' . $e->getMessage();
-}
-```
-
-### Retrieving all of a contacts from phone book
-
-```php
-require_once 'smsapi/Autoload.php';
-
-$client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( ('Haslo_API_w_md5') );
-
-$smsApi = new \SMSApi\Api\PhonebookFactory();
-$smsApi->setClient($client);
-
-try {
-    $actionList = $smsApi->actionContactList();
-    $response = $actionList->execute();
-
-    foreach( $response->getList() as $status ) {
-        echo  $status->getNumber().'<br>';
-    }
-} catch ( \SMSApi\Exception\SmsapiException $e ) {
-    echo 'ERROR: ' . $e->getMessage();
-}
-
-```
-
-
-### Create a new group to phone book
-
-```php
-require_once 'smsapi/Autoload.php';
-
-$client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( ('Haslo_API_w_md5') );
-
-$smsApi = new \SMSApi\Api\PhonebookFactory();
-$smsApi->setClient($client);
-
-try {
-    $actionAdd = $smsApi->actionGroupAdd();
-    $actionAdd->setName('Nazwa Grupy');
-    $actionAdd->setInfo('Opis Grupy ');
-
-    $response = $actionAdd->execute();
-} catch ( \SMSApi\Exception\SmsapiException $e ) {
-    echo 'ERROR: ' . $e->getMessage();
-}
-```
-
-
-### Retrieving all of a groups from phone book
-
-```php
-require_once 'smsapi/Autoload.php';
-
-$client = new \SMSApi\Client('Login_API');
-$client->setPasswordHash( ('Haslo_API_w_md5') );
-
-$smsApi = new \SMSApi\Api\PhonebookFactory();
-$smsApi->setClient($client);
-
-try {
-    $actionGet = $smsApi->actionGroupList();
-    $response = $actionGet->execute();
-
-    foreach( $response->getList() as $status ) {
-        echo  $status->getName(). $status->getFirstName() . $status->getLastName() .'<br>';
-    }
-} catch ( \SMSApi\Exception\SmsapiException $e ) {
-    echo 'ERROR: ' . $e->getMessage();
-}
-```
 
 ## Contacts
 
@@ -616,6 +515,32 @@ try {
     $actionGroupGet = $smsApi->actionGroupGet('Numer id grupy');
     $response = $actionGroupGet->execute();
 
+    echo $response->getName().'<br>';
+} catch ( \SMSApi\Exception\SmsapiException $e ) {
+    echo 'ERROR: ' . $e->getMessage();
+}
+```
+
+
+### List all groups
+
+```php
+require_once 'smsapi/Autoload.php';
+
+$client = new \SMSApi\Client('Login_API');
+$client->setPasswordHash( ('Haslo_API_w_md5') );
+
+$smsApi = new \SMSApi\Api\ContactsFactory();
+$smsApi->setClient($client);
+
+try {
+    $actionGroupList = $smsApi->actionGroupList();
+    $response = $actionGroupList->execute();
+    $groups = $response->getCollection();
+
+    foreach ( $groups as $group ) {
+        echo $group->getName().'<br>';
+    }
     echo $response->getName().'<br>';
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
