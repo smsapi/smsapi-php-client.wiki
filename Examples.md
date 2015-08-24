@@ -541,7 +541,6 @@ try {
     foreach ( $groups as $group ) {
         echo $group->getName().'<br>';
     }
-    echo $response->getName().'<br>';
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
