@@ -235,7 +235,7 @@ try {
         ->setEmail('Adres E-mail');
     $response = $actionContactList->execute();
 
-    if ( $response->getSize === 1 ) {
+    if ( $response->getSize() === 1 ) {
         $contact = $response->getCollection()[0];
         echo $contact->getId().'<br>';
     }
@@ -263,7 +263,7 @@ try {
         ->setPhoneNumber('Numer telefonu');
     $response = $actionContactList->execute();
 
-    if ( $response->getSize === 1 ) {
+    if ( $response->getSize() === 1 ) {
         $contact = $response->getCollection()[0];
         echo $contact->getId().'<br>';
     }
@@ -392,7 +392,7 @@ try {
     $actionContactCount = $smsApi->actionContactCount();
     $response = $actionContactCount->execute();
 
-    echo $response->getSize.'<br>';
+    echo $response->getSize().'<br>';
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
@@ -414,7 +414,7 @@ try {
         ->setIds(array('Numer id #1', 'Numer id #2', 'Numer id #N'));
     $response = $actionContactCount->execute();
 
-    echo $response->getSize.'<br>';
+    echo $response->getSize().'<br>';
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
