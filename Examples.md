@@ -2,7 +2,7 @@
 
 ## Sending messages
 
-### Sends an SMS message
+### Sends a SMS message
 
 ```php
 require_once 'smsapi/Autoload.php';
