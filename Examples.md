@@ -120,7 +120,7 @@ try {
 
 		foreach( $response->getList() as $status ) {
 			echo  $status->getName() . ' - ' . $status->getStatus() . '<br />';
-
+		}
 } catch ( \SMSApi\Exception\SmsapiException $e ) {
     echo 'ERROR: ' . $e->getMessage();
 }
