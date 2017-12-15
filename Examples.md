@@ -84,7 +84,7 @@ try {
 
     $actionSend->setTo('Numer odbiorcy'); // numer odbiorczy w postaci 48xxxxxxxxx lub xxxxxxxxx
 		//$actionSend->setFrom('Numer Nadawcy'); // Musi być aktywny w Panelu SMSAPI
-    $actionSend->setTts('Treść komunikatu'); //Tekst powinien być podowany w kodowaniu UTF-8
+    $actionSend->setTts(urlencode('Treść komunikatu')); //Tekst powinien być podowany w kodowaniu UTF-8
 	$actionSend->setTry('1'); //Ilość prób połączenia min 1 max 6
 	$actionSend->SetTtsLector('maja'); // Określa nazwę lektora czytającego tekst. Dostępne wartości: agnieszka, ewa, jacek, jan, maja.
 
